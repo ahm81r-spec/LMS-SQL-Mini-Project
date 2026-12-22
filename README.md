@@ -1,3 +1,5 @@
+# dibiEdu LMS Database
+
 ## ERD and relationships
 
 ![dibiEdu lms erd made with dbdiagram.io](<erd.PNG>)
@@ -39,6 +41,14 @@ The `course` table stores courses, their prices and quotas, the category, and th
 - Foreign key: `category_id` references `course_category.category_id`
 - Foreign key: `instructor_id` references `users.user_id`
 - `price` and `quota` cannot be negative
+
+## Indexing
+
+
+| Index | Column | Purpose |
+|---|---|---|
+| `idx_course_price` | `course.price` | Speeds up price range filters and price sorting |
+| `idx_course_quota` | `course.quota` | Speeds up quota filtering |
 
 ## Setup
 
